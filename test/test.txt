@@ -1,0 +1,60 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+export class AppComponent {
+  images = [
+              {
+                name: 'Pizza Margherita',
+                source: '.././images/1.jpg',
+                details: 'Classic Italian pizza with tomato, mozzarella, and basil.'
+              },
+              {
+                name: 'Sushi Platter',
+                source: '.././images/1.jpg',
+                details: 'Assorted fresh sushi rolls with salmon, tuna, and avocado.'
+              },
+              {
+                name: 'Cheeseburger Deluxe',
+                source: '.././images/2.jpg',
+                details: 'Juicy beef burger with cheese, lettuce, tomato, and pickles.'
+              },
+              {
+                name: 'Chocolate Cake',
+                source: '.././images/3.jpg',
+                details: 'Rich and moist chocolate cake with creamy frosting.'
+              },
+               {
+                 name: 'Pizza Margherita',
+                 source: '.././images/4.jpg',
+                 details: 'Classic Italian pizza with tomato, mozzarella, and basil.'
+               }
+            ];
+
+  selectedProduct: any = null;
+
+  selectProduct(product: any) {
+    this.selectedProduct = product;
+  }
+}
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ CommonModule ],
+  template: `
+    <div style="display: flex;">
+      <div style="margin-right: 20px;">
+        <div *ngFor="let images of images" (click)="selectProduct(images)" style="cursor: pointer; margin-bottom: 10px;">
+          <p>{{ images.name }}</p>
+          <img [src]="images.source" [alt]="images.name" style="width: 100px; display: block;"/>
+        </div>
+      </div>
+
+      <div *ngIf="selectedProduct">
+        <h2>{{ selectedProduct.name }}</h2>
+        <img [src]="selectedProduct.source" [alt]="selectedProduct.name" style="width: 200px; display: block; margin-bottom: 10px;"/>
+        <p>{{ selectedProduct.details }}</p>
+      </div>
+    </div>
+  `
+})
